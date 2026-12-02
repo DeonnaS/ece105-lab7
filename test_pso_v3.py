@@ -54,3 +54,10 @@ def test_sphere_early_stop_at_zero():
 
     assert value == 0.0
     assert len(history) < 100
+
+def test_rastrigin():
+    """Issue 5: Rastrigin should have its minimum at the origin."""
+    from pso_v3 import rastrigin
+
+    assert np.isclose(rastrigin(np.array([0.0, 0.0])), 0.0)
+    assert np.isclose(rastrigin(np.array([1.0, 1.0])), 2.0)

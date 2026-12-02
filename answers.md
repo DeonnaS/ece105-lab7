@@ -52,11 +52,36 @@ After the fix, all seven tests passed.
 ## Issue 5: Rastrigin's answer is wrong
 
 - Reproduce (the command, and what it printed):
+   I ran `python pso_v3.py rastrigin 2 20 -5.12 5.12 100`. The optimizer gave an incorrect result because the Rastrigin function was not calculating all coordinates.
 - Expected (what, and why):
+   The problem was in the `rastrigin()` function inside `pso_v3.py`. The calculation used `range(n - 1)` instead of `range(n)`.
 - Hypothesis (one sentence): is the swarm stuck, or is something else wrong?
+   The Rastrigin function was skipping the last coordinate when calculating the fitness value.
 - Confirm (an experiment of 1 to 3 lines, and what it printed):
+   I tested the function directly using two known points:
+
+- `rastrigin([0.0, 0.0])` returned `10.0`, but the correct result was `0.0`.
+- `rastrigin([1.0, 1.0])` returned `11.0`, but the correct result was `2.0`.
+
+This confirmed that the mathematical function itself was incorrect, rather than the swarm simply getting stuck.
 - Fix (the line before, and after):
+   In `pso_v3.py`, I changed:
+
+```python
+range(n - 1)
+```
+
+to:
+
+```python
+range(n)
+```
 - Test (its name; it failed before the fix, and passes after):
+I added `test_rastrigin()` to `test_pso_v3.py`.
+
+Before the fix, pytest showed 1 failed and 7 passed.
+
+After the fix, all 8 tests passed.
 
 ## Three questions
 
