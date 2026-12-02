@@ -41,9 +41,10 @@ run still stop early?)
 ## Issue 5: Rastrigin's answer is wrong
 
 ### My prompt
-
+rastring values are 10,0 and 11,0
 ### Its answer (word for word)
-
+    `range(n - 1)` skips the last coordinate.
 ### Right, partly right, or wrong? How do you know?
+    I confirmed the error by testing the function at known points. The results were incorrect before the fix.
 
 (Did it agree that the swarm was stuck in a local minimum? What did your experiment show?)
