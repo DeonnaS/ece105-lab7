@@ -10,9 +10,13 @@ cut parts of the answer that have nothing to do with the bug.
 ## Issue 3: report.py crashes
 
 ### My prompt
-
+ Walk me through creating the Issue 3 branch and debugging get_pbest step by step.
 ### Its answer (word for word)
+In simple English, Python is trying to access a variable called gbest that doesn't exist inside the Particle object.
 
+get_pbest() is supposed to return the particle's personal best position, which is stored in self.pbest.
+
+Instead, the method tries to return self.gbest.
 ### Right, partly right, or wrong? How do you know?
 
 (Did it fix `pso_v3.py`, or change `report.py` so the error goes away?)
