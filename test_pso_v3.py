@@ -38,7 +38,19 @@ def test_tie_in_the_middle():
 def test_tie_at_the_end():
     """Issue 2: a tie at the last particle gave an index past the end."""
     assert pso_get_best(swarm_with([3.0, 1.0, 1.0])) == 2
+
 def test_get_pbest():
     """Issue 3: get_pbest raised AttributeError."""
     p = Particle(2, -10, 10)
     assert np.array_equal(p.get_pbest(), p.pbest)
+
+def test_sphere_early_stop_at_zero():
+    """Issue 4: zero fitness should not crash early stopping."""
+    from pso_v3 import run_pso
+
+    np.random.seed(0)
+
+    x, value, history = run_pso("sphere", 2, 20, 0, 10, 100)
+
+    assert value == 0.0
+    assert len(history) < 100

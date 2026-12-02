@@ -24,9 +24,15 @@ Instead, the method tries to return self.gbest.
 ## Issue 4: the sphere crashes on [0, 10]
 
 ### My prompt
-
+ Help me start Issue 4
 ### Its answer (word for word)
+Python is trying to divide a number by zero.
 
+The problem is this expression:
+
+(old - history[-1]) / old
+
+When old becomes 0.0, Python cannot perform the division.
 ### Right, partly right, or wrong? How do you know?
 
 (Did it say why the number was exactly 0, or only that you cannot divide by 0? With its fix, does the
