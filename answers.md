@@ -36,5 +36,6 @@ For each issue, fill in Reproduce to Confirm **before** you change any code. The
 
 1. Issue 3's bug was in `pso_v3.py` from the start, yet every run and all five of Wednesday's tests
    passed. Why?
+         The original five tests did not call the `get_pbest()` method. The bug was always there, but the tests did not cover that part of the code. When `report.py` called `get_pbest()`, the error finally appeared.
 2. Issue 4: how can the best value be exactly 0.0? Why does the same run on [-10, 10] never crash?
 3. Issue 5: the user guessed a local minimum. What showed that the swarm was not stuck?
